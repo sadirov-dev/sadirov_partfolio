@@ -73,9 +73,10 @@ try {
     assert.equal(rev[1], width);
     await inspect(width + "top", 0);
   }
-  await page.getByLabel("Pause motion").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".reel:not(.playing)").waitFor({ state: "attached" });
   assert.equal(await page.locator(".story-trace").count(), 0);
-  await page.getByLabel("Enable motion").click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator(".space.loaded").waitFor();
   assert.equal(await page.locator(".story-trace").count(), 1);
   assert.deepEqual(errors, []);

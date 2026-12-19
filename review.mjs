@@ -64,7 +64,7 @@ try {
         throw Error("Workflow");
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.getByLabel("Enable motion").waitFor({ timeout: 3000 });
+      await page.locator(".reel:not(.playing)").waitFor({ timeout: 3000 });
     } else {
       const download = page.waitForEvent("download");
       await page.getByText("Download CV").click();

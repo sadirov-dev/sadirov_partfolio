@@ -32,9 +32,10 @@ try {
   await page.mouse.down();
   await page.mouse.move(1220, 450, { steps: 6 });
   await page.mouse.up();
-  await page.getByLabel("Pause motion").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".reel:not(.playing)").waitFor({ state: "attached" });
   assert.equal(await canvas.count(), 0);
-  await page.getByLabel("Enable motion").click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await canvas.waitFor();
   await page.locator(".actions a").first().click();
   await page.waitForTimeout(2000);
@@ -58,7 +59,7 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForTimeout(250);
   assert.equal(await canvas.count(), 0);
-  console.log("Motion controls, responsive widths, reduced motion OK");
+  console.log("Motion preferences, responsive widths, reduced motion OK");
 } finally {
   await browser.close();
 }

@@ -154,12 +154,6 @@ nav {
   letter-spacing: 0.15em;
   color: #bac4d6;
 }
-.foot button {
-  border: 1px solid #ffffff50;
-  border-radius: 50%;
-  padding: 12px;
-  background: #05070b99;
-}
 @media (max-width: 1000px) {
   .menu {
     display: block;
@@ -607,6 +601,7 @@ header,
   border-color: white;
 }
 .foot {
+  min-height: 44px;
   display: flex;
   border-top: 1px solid #ffffff30;
   padding-top: 18px;
@@ -717,16 +712,6 @@ header,
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.film button {
-  border: 1px solid #ffffff60;
-  border-radius: 50%;
-  padding: 13px;
-  background: #03050a99;
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 2;
 }
 #ai .film {
   aspect-ratio: 3.1;
@@ -1157,7 +1142,7 @@ header,
   }
 }
 
-/* Reserve room for the rotated plus and the persistent actions when paused. */
+/* Reserve room for the rotated plus and the persistent actions with reduced motion. */
 .content summary svg {
   flex-shrink: 0;
   margin-inline-end: 7px;

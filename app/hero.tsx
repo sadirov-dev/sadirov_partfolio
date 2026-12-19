@@ -1,35 +1,17 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  FileText,
-  Menu,
-  X,
-  Pause,
-  Play,
-} from "lucide-react";
+import { ArrowUpRight, ArrowDown, FileText, Menu, X } from "lucide-react";
 
 export default function Hero() {
   const [open, toggle] = useState(false);
-  const [motion, set] = useState(false);
+  const [motion, setMotion] = useState(process.env.NODE_ENV === "development");
   const canvas = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion:no-preference)");
-    // The owner explicitly requests full motion in the local development preview.
-    // Production follows the OS preference. A manual choice always wins in this tab.
-    const localPreview =
-      process.env.NODE_ENV === "development" &&
-      ["127.0.0.1", "localhost"].includes(location.hostname);
-    const change = () => {
-      let choice: string | null = null;
-      try {
-        choice = sessionStorage.getItem("sadirov-motion");
-      } catch {}
-      set(choice === null ? localPreview || mq.matches : choice === "on");
-    };
-    change();
+    // Start the local preview immediately. Follow subsequent OS preference changes.
+    const change = () => setMotion(mq.matches);
+    if (process.env.NODE_ENV !== "development") change();
     mq.addEventListener("change", change);
     return () => mq.removeEventListener("change", change);
   }, []);
@@ -153,25 +135,11 @@ export default function Hero() {
               <ArrowDown size={17} />
               Scroll to explore
             </a>
-            <div className="controls">
-              <span>
-                {motion ? "Drag to rotate · Click to spin" : "Enable 3D motion"}
-              </span>
-              <button
-                aria-label={motion ? "Pause motion" : "Enable motion"}
-                onClick={() => {
-                  try {
-                    sessionStorage.setItem(
-                      "sadirov-motion",
-                      motion ? "off" : "on",
-                    );
-                  } catch {}
-                  set(!motion);
-                }}
-              >
-                {motion ? <Pause size={15} /> : <Play size={15} />}
-              </button>
-            </div>
+            {motion && (
+              <div className="controls">
+                <span>Drag to rotate · Click to spin</span>
+              </div>
+            )}
           </div>
         </section>
       </div>

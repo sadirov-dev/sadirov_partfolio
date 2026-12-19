@@ -80,15 +80,10 @@ try {
       const end = await status();
       console.log(sel, start, end);
       assert(end[0] !== start[0] && end[4] > start[4] && !end[3]);
-      await node
-        .locator("figure button, :scope > button")
-        .first()
-        .click({ timeout: 2500 });
-      assert((await status())[3]);
-      await node
-        .locator("figure button, :scope > button")
-        .first()
-        .click({ timeout: 2500 });
+      assert.equal(
+        await node.locator("figure button, :scope > button").count(),
+        0,
+      );
     }
     await shot(sel.replace(/[^a-z0-9]/gi, ""), 560);
   }

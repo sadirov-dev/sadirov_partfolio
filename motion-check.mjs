@@ -101,8 +101,9 @@ try {
   await page.locator("#expertise summary").first().click();
   await scroll(0);
   await wait(800);
-  await page.getByLabel("Pause motion").click();
-  await page.getByLabel("Enable motion").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".reel:not(.playing)").waitFor({ state: "attached" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator(".space canvas").waitFor();
   for (const width of [1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });

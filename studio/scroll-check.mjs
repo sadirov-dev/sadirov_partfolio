@@ -5,7 +5,7 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({
     viewport: { width: 1366, height: 768 },
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -73,10 +73,11 @@ try {
         .toFile("output/playwright/verified-" + width + "-" + name + ".jpg");
     }
   }
-  await page.getByLabel("Pause motion").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".reel:not(.playing)").waitFor({ state: "attached" });
   await wait(500);
   assert.equal(await page.locator(".pin-spacer,canvas").count(), 0);
-  await page.getByLabel("Enable motion").click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await host.waitFor();
   assert.equal(await page.locator(".pin-spacer").count(), 1);
   console.log("errors", errors);

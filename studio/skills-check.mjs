@@ -87,7 +87,8 @@ try {
   }
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await wait(800);
-  await page.getByLabel("Pause motion").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".reel:not(.playing)").waitFor({ state: "attached" });
   await page
     .locator(".skill-stage")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
