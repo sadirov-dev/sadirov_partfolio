@@ -1,0 +1,101 @@
+.resume {
+  width: min(96%, 840px);
+  margin: auto;
+  padding-bottom: 40px;
+}
+.toolbar {
+  padding: 24px 0;
+}
+.sheet {
+  background: white;
+  color: #111826;
+  padding: 6%;
+  font:
+    16px/1.44 Arial,
+    sans-serif;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+}
+.sheet img {
+  float: right;
+  margin: 0 0 12px 15px;
+}
+.sheet h1 {
+  font: bold clamp(24px, 5vw, 38px) Arial;
+  margin: 0 0 5px;
+  letter-spacing: -0.04em;
+}
+.sheet h2 {
+  color: #12469d;
+  text-transform: uppercase;
+  border-bottom: 1px solid #bac6d8;
+  font: bold 1em Arial;
+  letter-spacing: 0.06em;
+  margin: 1.25em 0 0.45em;
+  padding-bottom: 4px;
+}
+.sheet h3 {
+  font: bold 1.05em Arial;
+  letter-spacing: 0;
+  margin: 0.7em 0 0.25em;
+}
+.sheet p {
+  font: inherit;
+  color: inherit;
+}
+.sheet a {
+  color: #0747a6;
+  text-decoration: underline;
+}
+@media (max-width: 520px) {
+  .sheet img {
+    width: 64px;
+  }
+  .sheet h2 {
+    clear: both;
+  }
+  .sheet {
+    font-size: 14px;
+  }
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html {
+    background: white;
+  }
+  .toolbar {
+    display: none;
+  }
+  .resume {
+    width: 100%;
+    padding: 0;
+  }
+  .sheet {
+    font: 11pt/1.45 Arial;
+    padding: 13mm 16mm;
+  }
+}
+@media screen and (max-width: 520px) {
+  .toolbar {
+    padding: 14px 2%;
+    gap: 8px;
+  }
+  .toolbar a {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .toolbar .btn {
+    height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .sheet img {
+    height: auto;
+  }
+  .sheet b {
+    text-wrap: balance;
+  }
+}

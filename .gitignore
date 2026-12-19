@@ -1,0 +1,9 @@
+node_modules/
+.next/
+output/
+*.tsbuildinfo
+.env*
+CHECKLIST.md
+
+next-env.d.ts
+.DS_Store
