@@ -1,27 +1,43 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { ArrowUpRight, ArrowDown, FileText, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowDown, FileText, Menu, Play, X } from "lucide-react";
 
 export default function Hero() {
   const [open, toggle] = useState(false);
-  const [motion, setMotion] = useState(process.env.NODE_ENV === "development");
+  const [mode, setMode] = useState<
+    "initial" | "play" | "prompt" | "failed" | "static"
+  >("initial");
+  const motion = mode === "play";
+  const entry = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion:no-preference)");
-    // Start the local preview immediately. Follow subsequent OS preference changes.
-    const change = () => setMotion(mq.matches);
-    if (process.env.NODE_ENV !== "development") change();
+    setMode(mq.matches ? "play" : "prompt");
+    const change = () => setMode(mq.matches ? "play" : "static");
     mq.addEventListener("change", change);
     return () => mq.removeEventListener("change", change);
   }, []);
   useEffect(() => {
+    const dialog = entry.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [mode]);
+  useEffect(() => {
     if (!motion) return;
     let alive = true,
       stop: undefined | (() => void);
-    import("./depth").then(({ start }) => {
-      if (alive && canvas.current) stop = start(canvas.current);
-    });
+    const failed = (error: unknown) => {
+      if (!alive) return;
+      console.error("Portfolio animation failed to start", error);
+      setMode("failed");
+    };
+    import("./depth")
+      .then(({ start }) => {
+        if (alive && canvas.current) stop = start(canvas.current, failed);
+      })
+      .catch(failed);
     return () => {
       alive = false;
       stop?.();
@@ -29,6 +45,34 @@ export default function Hero() {
   }, [motion]);
   return (
     <>
+      {(mode === "prompt" || mode === "failed") && (
+        <dialog
+          ref={entry}
+          className="motion-entry"
+          aria-labelledby="entry-title"
+          onCancel={() => setMode("static")}
+        >
+          <button className="launch" onClick={() => setMode("play")}>
+            <span className="logo">
+              SADIROV<span>.</span>
+            </span>
+            <span className="launch-icon">
+              <Play fill="currentColor" size={40} aria-hidden />
+            </span>
+            <span id="entry-title">
+              {mode === "failed" ? "Retry 3D animation" : "Start experience"}
+            </span>
+            <small>
+              {mode === "failed"
+                ? "The 3D scene couldn’t load."
+                : "Enable 3D and scroll animations"}
+            </small>
+          </button>
+          <button className="skip-motion" onClick={() => setMode("static")}>
+            Continue without motion
+          </button>
+        </dialog>
+      )}
       {motion && (
         <>
           <div className="reading" aria-hidden />

@@ -7,7 +7,10 @@ const initialSkillsLink =
   typeof window !== "undefined" && location.hash === "#expertise";
 let alignedSkills = false;
 
-export function start(host: HTMLButtonElement) {
+export function start(
+  host: HTMLButtonElement,
+  failed: (error: unknown) => void,
+) {
   let removed = false,
     dispose: (() => void) | undefined;
   const hero = host.closest<HTMLElement>(".hero")!;
@@ -312,14 +315,10 @@ export function start(host: HTMLButtonElement) {
   const reset = interactions(options);
   import("./orbit")
     .then(({ createScene }) => {
-      if (!removed) dispose = createScene(host, playhead);
+      if (!removed) dispose = createScene(host, playhead, failed);
     })
     .catch((error) => {
-      console.error("3D scene initialization failed", error);
-      if (!removed) {
-        host.hidden = true;
-        hero.classList.add("fallback");
-      }
+      if (!removed) failed(error);
     });
   return () => {
     removed = true;
@@ -331,7 +330,6 @@ export function start(host: HTMLButtonElement) {
     ctx.revert();
 
     hero.style.removeProperty("--exit");
-    hero.classList.remove("fallback");
   };
 }
 

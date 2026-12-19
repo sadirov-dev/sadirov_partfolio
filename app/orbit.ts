@@ -37,6 +37,7 @@ function studio() {
 export function createScene(
   host: HTMLButtonElement,
   playhead: { progress: number },
+  failed: (error: unknown) => void,
 ) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -101,8 +102,7 @@ export function createScene(
     },
     undefined,
     (error) => {
-      console.error("GLB load failed", error);
-      host.closest(".hero")?.classList.add("fallback");
+      if (alive) failed(error);
     },
   );
   const xyz = [];

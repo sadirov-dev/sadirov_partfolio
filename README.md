@@ -24,7 +24,7 @@ Open the [homepage](http://127.0.0.1:3043/), [interactive skills network](http:/
 - The 3D sculpture starts rotating on load. Drag to rotate it or click to spin it. Scrolling moves the camera, separates the layers and reveals the portrait.
 - A glowing SVG line connects the sections. In Technical Expertise it branches into four systems. Select a system to inspect its technologies and proficiency levels.
 - Muted videos play when visible and pause when offscreen or when the tab is hidden. Each video has a static poster.
-- Production follows the system’s reduced-motion preference. The development preview starts with motion enabled so the full sequence can be inspected.
+- With reduced motion enabled, choose **Start experience** to opt into animation or **Continue without motion** to read the static portfolio. Development and production use the same startup behavior.
 
 ## Checks
 
